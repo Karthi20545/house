@@ -260,11 +260,11 @@ function CallButton(){
  return <a className="pill call-button" href={phone}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"><path d="M5 3h4l2 5-3 2a16 16 0 0 0 6 6l2-3 5 2v4q0 3-4 2A19 19 0 0 1 3 7Q2 3 5 3Z"/></svg>Book a Call</a>
 }
 function Contact(){
- return <section className="block" id="viewing">
- <div><small className="eyebrow">Contact us</small><Heading words={['Let’s talk','about your plot.']}/>
- <p>Call our engineer to discuss your plot, the rooms you need and your budget. No drawings needed for the first call.</p></div>
- <div className="call-panel"><small className="eyebrow">Speak to an engineer</small>
- <a className="call-number" href={phone}>9345205513</a><CallButton/></div>
+ return <section id="viewing" aria-labelledby="call-title">
+  <img loading="lazy" src="./assets/concept-4.webp" alt=""/>
+  <div><h2 id="call-title">Your plot. <em>Your home.</em></h2>
+  <p>Talk to our engineer about your land, your budget and the home you want to build.</p>
+  <CallButton/></div>
  </section>
 }
 function Footer(){
