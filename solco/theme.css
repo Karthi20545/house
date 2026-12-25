@@ -385,3 +385,18 @@ header .menu{border:none}
  .film .t0 p{font-size:5svh}
  .film .t0 .pill{margin-top:6px;min-height:34px;padding:8px 14px}
 }
+
+#viewing{display:grid;grid-template-columns:1.45fr 1fr;align-items:center;gap:5vw}
+#viewing h2{font-size:clamp(40px,6vw,108px)}
+#viewing p{max-width:46ch;margin-top:24px}
+.call-panel{border-left:1px solid #eac27a55;padding:2rem 0 2rem 5vw;display:grid;justify-items:start}
+.call-number{font:500 clamp(32px,4.6vw,84px)/1.1 Arial,sans-serif;letter-spacing:-.045em;margin-top:16px}
+.call-number:hover{color:var(--gold)}
+#viewing .call-button,.footer-actions .call-button{display:inline-flex;gap:10px;align-items:center;justify-content:center;min-height:48px;margin-inline:0}
+@media(max-width:760px){
+ #viewing{grid-template-columns:1fr;gap:28px}
+ #viewing h2{font-size:9.5vw}
+ .call-panel{border:0;border-top:1px solid #eac27a55;padding:28px 0 0}
+ .call-number{font-size:clamp(36px,10vw,60px)}
+ #viewing .call-button{width:100%}
+}

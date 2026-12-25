@@ -244,7 +244,7 @@ function PlanSection({unit,choose}:Selection){
  <a className="pill" href="#viewing">Plan this project ↓</a></article></div></section>
 }
 function Interior(){
- return <section id="part3" className="block"><img loading="lazy" src="./assets/hero-5.jpg" alt="Finished living room with concealed lighting"/><div><small className="eyebrow">Turnkey handover</small><Heading words={['Before you','move in.']}/><p>Walk through every room with the site team. We check doors, taps, switches and finishes, record any corrections and review them with you before handing over the keys.</p><a href="#viewing" className="pill">Start your brief ↓</a></div></section>
+ return <section id="part3" className="block"><img loading="lazy" src="./assets/hero-5.jpg" alt="Finished living room with concealed lighting"/><div><small className="eyebrow">Turnkey handover</small><Heading words={['Before you','move in.']}/><p>Walk through every room with the site team. We check doors, taps, switches and finishes, record any corrections and review them with you before handing over the keys.</p><a href="#viewing" className="pill">Talk to our engineer ↓</a></div></section>
 }
 function Projects(){
  return <section className="block" id="projects">
@@ -255,24 +255,17 @@ function Projects(){
  <article><img loading="lazy" src="./assets/hero-4.jpg" alt="Warm open-plan living room with timber finishes"/><h3>Garden lounge</h3><p>Built-in storage and concealed lighting frame a living space that opens onto the terrace.</p></article>
  </div><a className="pill" href="#viewing">Discuss your project ↓</a></section>
 }
-function Contact({unit,choose}:Selection){
- const [saved,setSaved]=useState(false)
- return <section className="block" id="viewing"><small className="eyebrow">Contact Us / Project enquiry</small><Heading words={['Tell us about','your build.']}/><div className="columns">
- <div><h3>Start with your plot</h3><p>No drawings yet? Start with the location and your contact details. Add your plot dimensions, preferred rooms and budget if you know them.</p><p>Download your requirements to share with our engineer. Your details stay on your device until you share them.</p></div>
- <form onChange={()=>setSaved(false)} onSubmit={e=>{
- e.preventDefault()
- const data=new FormData(e.currentTarget)
- const link=document.createElement('a')
- link.href=URL.createObjectURL(new Blob(['AUREVA / Project enquiry\n',Array.from(data,([k,v])=>k+' — '+v).join('\n')],{type:'text/plain'}))
- link.download='AUREVA-project-brief.txt';link.click();setSaved(true);setTimeout(()=>URL.revokeObjectURL(link.href),1000)
- }}>
- <label>Your name<input required name="Name" autoComplete="name"/></label>
- <label>Phone or email<input required name="Contact"/></label>
- <label>Plot location<input required name="Location"/></label>
- <label>Approximate built-up area (sq ft)<input type="number" min="1" name="Area (sq ft)" placeholder="Optional"/></label>
- <label>Package<select name="Package" value={packages[unit].name} onChange={e=>choose(e.target.selectedIndex)}>{packages.map(x=><option key={x.name}>{x.name}</option>)}</select></label>
- <label>Project notes<textarea name="Notes" rows={3} placeholder="Bedrooms, floors, budget and timeline"/></label>
- <button className="pill">Download project brief ↓</button><output>{saved&&'Your brief is ready to share. No enquiry has been sent.'}</output></form></div></section>
+const phone = 'tel:+919345205513'
+function CallButton(){
+ return <a className="pill call-button" href={phone}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"><path d="M5 3h4l2 5-3 2a16 16 0 0 0 6 6l2-3 5 2v4q0 3-4 2A19 19 0 0 1 3 7Q2 3 5 3Z"/></svg>Book a Call</a>
+}
+function Contact(){
+ return <section className="block" id="viewing">
+ <div><small className="eyebrow">Contact us</small><Heading words={['Let’s talk','about your plot.']}/>
+ <p>Call our engineer to discuss your plot, the rooms you need and your budget. No drawings needed for the first call.</p></div>
+ <div className="call-panel"><small className="eyebrow">Speak to an engineer</small>
+ <a className="call-number" href={phone}>9345205513</a><CallButton/></div>
+ </section>
 }
 function Footer(){
  return <footer id="footer">
@@ -298,9 +291,9 @@ function Footer(){
     </div>
     <div className="footer-col footer-cta-col">
      <h3>Private Consultations</h3>
-     <p>Prepare your plot details for a conversation with our engineer.</p>
+     <p><a href={phone}>9345205513</a></p>
      <div className="footer-actions">
-      <a className="pill" href="#viewing">Plan your build ↗</a>
+      <CallButton/>
       <a className="to-top" href="#top" aria-label="Back to top">Back to top <span aria-hidden="true">↑</span></a>
      </div>
     </div>
@@ -330,7 +323,7 @@ function App(){
  if(target) requestAnimationFrame(()=>target.scrollIntoView())
 
  },[])
- return <><Nav/><main><Hero/><Services/><Gallery/><PlanSection unit={unit} choose={choose}/><Interior/><Projects/><Contact unit={unit} choose={choose}/></main><Footer/><div className="cursor"/></>
+ return <><Nav/><main><Hero/><Services/><Gallery/><PlanSection unit={unit} choose={choose}/><Interior/><Projects/><Contact/></main><Footer/><div className="cursor"/></>
 }
 createRoot(document.getElementById('root')!).render(<App/>)
 
